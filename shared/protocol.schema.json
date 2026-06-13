@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eod-ugv.local/protocol/v1",
+  "title": "EOD UGV Teleoperation Protocol",
+  "version": "1.0.0",
+  "$defs": {
+    "ArmCommand": {
+      "type": "object",
+      "properties": {
+        "shoulder": { "type": "number", "minimum": -1, "maximum": 1 },
+        "elbow": { "type": "number", "minimum": -1, "maximum": 1 },
+        "gripper": { "type": "number", "minimum": -1, "maximum": 1 }
+      },
+      "required": ["shoulder", "elbow", "gripper"],
+      "additionalProperties": false
+    },
+    "DriveCommand": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "drive" },
+        "linear": { "type": "number", "minimum": -1, "maximum": 1 },
+        "angular": { "type": "number", "minimum": -1, "maximum": 1 },
+        "arm": { "$ref": "#/$defs/ArmCommand" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "client_ts": { "type": "number" },
+        "estop": { "type": "boolean" },
+        "estop_reset": { "type": "boolean" }
+      },
+      "required": ["type", "linear", "angular", "arm"],
+      "additionalProperties": false
+    },
+    "TelemetryMessage": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "telemetry" },
+        "protocol_version": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "speed": {
+          "type": "object",
+          "properties": {
+            "linear": { "type": "number" },
+            "angular": { "type": "number" }
+          },
+          "required": ["linear", "angular"]
+        },
+        "orientation": {
+          "type": "object",
+          "properties": {
+            "pitch": { "type": "number" },
+            "roll": { "type": "number" }
+          },
+          "required": ["pitch", "roll"]
+        },
+        "battery": { "type": "number", "minimum": 0, "maximum": 100 },
+        "motors": {
+          "type": "object",
+          "properties": {
+            "left": { "type": "number" },
+            "right": { "type": "number" }
+          },
+          "required": ["left", "right"]
+        },
+        "servos": {
+          "type": "object",
+          "properties": {
+            "shoulder": { "type": "number" },
+            "elbow": { "type": "number" },
+            "gripper": { "type": "number" }
+          },
+          "required": ["shoulder", "elbow", "gripper"]
+        },
+        "motor_temps": {
+          "type": "object",
+          "properties": {
+            "left": { "type": "number" },
+            "right": { "type": "number" }
+          },
+          "required": ["left", "right"]
+        },
+        "estop_active": { "type": "boolean" },
+        "command_age_ms": { "type": "number" },
+        "last_seq": { "type": "integer" }
+      },
+      "required": [
+        "type",
+        "protocol_version",
+        "timestamp",
+        "speed",
+        "orientation",
+        "battery",
+        "motors",
+        "servos",
+        "motor_temps",
+        "estop_active",
+        "command_age_ms",
+        "last_seq"
+      ],
+      "additionalProperties": false
+    },
+    "ErrorMessage": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "error" },
+        "message": { "type": "string" }
+      },
+      "required": ["type", "message"],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/DriveCommand" },
+    { "$ref": "#/$defs/TelemetryMessage" },
+    { "$ref": "#/$defs/ErrorMessage" }
+  ]
+}

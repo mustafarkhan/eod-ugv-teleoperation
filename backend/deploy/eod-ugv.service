@@ -1,0 +1,18 @@
+[Unit]
+Description=EOD UGV Robot Brain
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/eod-ugv/backend
+Environment=ROBOT_BACKEND=pi
+Environment=DRIVER_MODE=gpio
+Environment=TELEMETRY_HZ=20
+Environment=WATCHDOG_MS=300
+ExecStart=/home/pi/eod-ugv/backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

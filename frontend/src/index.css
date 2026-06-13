@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-panel: #0f1419;
+  --color-panel-border: #1e2a3a;
+  --color-accent: #00d4aa;
+  --color-accent-dim: #00a888;
+  --color-danger: #ff4757;
+  --color-warning: #ffa502;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  background: #080b0f;
+  color: #c8d6e5;
+  font-family: system-ui, -apple-system, sans-serif;
+}
